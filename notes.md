@@ -105,3 +105,33 @@ It removes directory paths from the filename so that only the intended poster fi
 **4. What does fputcsv do for a value that contains a comma?**
 
 It automatically encloses the value in double quotes so that the comma is treated as part of the value instead of a column separator.
+
+
+
+## Task 6: upload
+
+| Test | Result |
+|---|---|
+| Normal PNG | Accepted successfully. Thumbnail appears in the events list. |
+| File over 1 MB | Rejected with a file size error. |
+| fake.jpg (really text) | Rejected because it is not a real image. |
+| shell.png (really PHP) | Rejected because it is not a valid image. |
+
+**1. Why is the real type checked with finfo and not with the file name or the browser's type?**
+
+Because file names and browser types can be changed easily. `finfo` checks the actual content of the file to identify its real type.
+
+**2. Why does the file get a random name?**
+
+A random name prevents duplicate filenames, accidental overwriting and unsafe filenames.
+
+**3. What does .htaccess in uploads protect against?**
+
+It prevents PHP scripts from running inside the uploads folder and disables directory listing.
+
+**4. Which PHP settings limit upload size?**
+
+The two main settings in `php.ini` are:
+
+- `upload_max_filesize`: Limits the maximum size of an uploaded file.
+- `post_max_size`: Limits the total size of a POST request.
