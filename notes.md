@@ -76,3 +76,32 @@ The message displayed was:
 This happens because the changed value is not in the CATEGORIES whitelist.
 5. Where should text be escaped: when it is saved or when it is printed? Why?
 Text should be escaped when it is printed. This keeps the original data unchanged in the JSON file while preventing malicious HTML or scripts from executing in the browser.
+
+
+
+## Task 5: delete and export
+
+| Address | Status | What the page shows |
+|---|---|---|
+| events.php | 200 | Events list with filters and statistics. |
+| delete.php (typed in the address bar) | 405 | 405 Method Not Allowed: use the Delete button on the events page. |
+| nonexistent.php | 404 | Not Found error. |
+| data/events.json | 200 | JSON data containing the stored events. |
+| export.php | 200 | Downloads the events as a CSV file. |
+
+**1. Why must delete use POST?**
+
+Delete must use POST because it changes stored data. Using GET could cause accidental deletion when browsers or search engines open a link.
+
+**2. What do the two headers in export.php do?**
+
+- `Content-Type` tells the browser that the response is a CSV file.
+- `Content-Disposition` tells the browser to download the file with the specified filename.
+
+**3. Why does delete.php use basename() before unlink()?**
+
+It removes directory paths from the filename so that only the intended poster file inside the uploads folder is deleted.
+
+**4. What does fputcsv do for a value that contains a comma?**
+
+It automatically encloses the value in double quotes so that the comma is treated as part of the value instead of a column separator.
