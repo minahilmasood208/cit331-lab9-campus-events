@@ -27,3 +27,35 @@ Ans:usort() needs a comparison function as its second argument. The spaceship op
 
 5. Why is an array of records the same shape as JSON? 
 Ans:An array of records contains a list of associative arrays, where each record has keys and values. When JSON is decoded using json_decode($json, true), JSON objects become associative arrays, giving the same structure.
+
+
+
+
+Task 3: List
+Filter Results
+Based on the provided events.json seed data, the expected results are:
+Address	Events shown
+category=Workshop	2
+when=upcoming	4
+when=past	2
+q=lab	3
+category=Talk&when=past	0
+Note: The upcoming and past counts depend on the current date. These results assume the lab's original date conditions.
+1. What does use ($category, $when, $q, $today) do in the filter function?
+Ans: It allows the anonymous function to access the variables defined outside the function. These variables are used to filter events according to category, time, search query and today's date.
+
+
+2. Why is the date compared as a string ("2027-01-12" < "2027-02-01") and why does this work?
+Ans: The dates are stored in YYYY-MM-DD format. Since the year, month and day are arranged in order, PHP can compare them as strings correctly.
+
+
+3. Why are the flash messages looked up in an array instead of printed?
+Ans: Flash messages are looked up in an array to allow only predefined and approved messages. This prevents unsafe user input from being printed directly and helps protect against XSS attacks.
+4. Which array functions calculate the statistics?
+Ans:
+- count() – Calculates the total number of events, upcoming events and categories.
+- array_filter() – Filters upcoming events.
+- array_column() – Extracts seats and categories from event records.
+- array_sum() – Calculates the total number of seats.
+- array_count_values() – Counts the occurrences of each category.
+All statistics are calculated using all events, not just the filtered events.
