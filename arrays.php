@@ -45,6 +45,51 @@ $events = [
   <?php endforeach; ?>
 </table>
 
-<!-- FUNCTIONS -->
-<!-- STRINGS -->
+<?php
+$titles = array_column($events, "title");
+$seatList = array_column($events, "seats");
+$totalSeats = array_sum($seatList);
+$big = array_filter($events, fn (array $ev) => $ev["seats"] >= 50);
+$short = array_map(fn (array $ev) => strtoupper(substr($ev["title"], 0, 10)), $events);
+$perCategory = array_count_values(array_column($events, "category"));
+$reduced = array_reduce($events, fn (int $carry, array $ev) => $carry + $ev["seats"], 0);
+$sorted = $events;
+usort($sorted, fn (array $a, array $b) => $b["seats"] <=> $a["seats"]);
+$grouped = [];
+foreach ($events as $ev) {
+    $grouped[$ev["category"]][] = $ev["title"];
+}
+?>
+<h3>4. Array functions</h3>
+<ul>
+  <li>array_column (titles): <?= e(implode(" | ", $titles)) ?></li>
+  <li>array_sum of seats: <?= $totalSeats ?> · array_reduce gives the same: <?= $reduced ?></li>
+  <li>array_filter (50 seats or more): keys <?= implode(", ", array_keys($big)) ?> → <?= count($big) ?> events</li>
+  <li>array_map (first 10 letters, upper case): <?= e(implode(" | ", $short)) ?></li>
+  <li>array_count_values: <?php foreach ($perCategory as $cat => $n) { echo e($cat) . "=" . $n . " "; } ?></li>
+  <li>usort (most seats first): <?= e(implode(", ", array_column($sorted, "id"))) ?></li>
+</ul>
+<p><strong>Grouped by category:</strong></p>
+<ul>
+  <?php foreach ($grouped as $cat => $list): ?>
+    <li><?= e($cat) ?>: <?= e(implode(", ", $list)) ?></li>
+  <?php endforeach; ?>
+</ul>
+
+<?php
+$csvLine = "web, html ,css,web,php";
+$tags = array_map("trim", explode(",", $csvLine));
+$unique = array_values(array_unique($tags));
+$more = ["js", "sql"];
+$all = [...$unique, ...$more];
+sort($all);
+?>
+<h3>5. explode, implode, unique, spread, sort</h3>
+<ul>
+  <li>explode and trim: <?= e(implode(" | ", $tags)) ?> (<?= count($tags) ?> items)</li>
+  <li>array_unique: <?= e(implode(" | ", $unique)) ?></li>
+  <li>spread and sort: <?= e(implode(" | ", $all)) ?></li>
+  <li>Words in a sentence: <?= str_word_count("PHP arrays are very useful") ?></li>
+</ul>
+
 <?php require __DIR__ . "/includes/footer.php"; ?>
