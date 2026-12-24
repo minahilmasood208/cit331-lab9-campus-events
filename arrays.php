@@ -91,5 +91,4 @@ sort($all);
   <li>spread and sort: <?= e(implode(" | ", $all)) ?></li>
   <li>Words in a sentence: <?= str_word_count("PHP arrays are very useful") ?></li>
 </ul>
-
 <?php require __DIR__ . "/includes/footer.php"; ?>
