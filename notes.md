@@ -59,3 +59,20 @@ Ans:
 - array_sum() – Calculates the total number of seats.
 - array_count_values() – Counts the occurrences of each category.
 All statistics are calculated using all events, not just the filtered events.
+
+
+Task 4: Add
+1. What is Post-Redirect-Get and which problem does it solve?
+Post-Redirect-Get (PRG) is a design pattern in which the server redirects the user to a GET page after a successful POST request. It prevents duplicate form submissions when the user refreshes the page.
+2. Which function validated the seats? What does it return for "ten"?
+The filter_var() function with FILTER_VALIDATE_INT validates the seats. It returns false for "ten" because it is not a valid integer.
+3. How is the date validated (two checks)?
+- It checks whether the date is a real date in YYYY-MM-DD format.
+- It checks whether the date is today or in the future, not in the past.
+4. What was the message when I changed the category value in DevTools?
+The message displayed was:
+
+"Choose a category from the list."
+This happens because the changed value is not in the CATEGORIES whitelist.
+5. Where should text be escaped: when it is saved or when it is printed? Why?
+Text should be escaped when it is printed. This keeps the original data unchanged in the JSON file while preventing malicious HTML or scripts from executing in the browser.
